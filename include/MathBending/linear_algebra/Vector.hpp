@@ -30,8 +30,21 @@ namespace MathBending {
                 }
             }
 
+            //Assignment
+            Matrix& operator=(Matrix) = default;
+            Matrix& operator=(const Matrix&) = default;
+            Matrix& operator=(Matrix&&) = default;
+
             //Arithmetic
             //Add
+            Matrix operator + () const {
+                Matrix res;
+                for (size_t i = 0; i < N_; i++) {
+                    res[i] = +(*this)[i];
+                }
+                return res;
+            }
+
             Matrix operator + (const Matrix& other) const {
                 Matrix res;
                 for (size_t i = 0; i < N_; i++) {
@@ -40,13 +53,31 @@ namespace MathBending {
                 return res;
             }
 
+            Matrix& operator += (const Matrix& other) {
+                *this = *this + other;
+                return *this;
+            }
+
             //Sub
+            Matrix operator - () const {
+                Matrix res;
+                for (size_t i = 0; i < N_; i++) {
+                    res[i] = -(*this)[i];
+                }
+                return res;
+            }
+
             Matrix operator - (const Matrix& other) const {
                 Matrix res;
                 for (size_t i = 0; i < N_; i++) {
                     res[i] = data[i] - other.data[i];
                 }
                 return res;
+            }
+
+            Matrix& operator -= (const Matrix& other) {
+                *this = *this - other;
+                return *this;
             }
 
             //scalarMul
@@ -56,6 +87,11 @@ namespace MathBending {
                     res[i] = data[i] * scalar;
                 }
                 return res;
+            }
+
+            Matrix& operator * (const T& scalar) {
+                *this = *this * scalar;
+                return *this;
             }
 
             //dot

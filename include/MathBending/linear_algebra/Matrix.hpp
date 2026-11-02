@@ -7,6 +7,7 @@
 
 namespace MathBending {
     namespace detail {
+        //TODO: Make everything constexpr
         template<typename T, size_t N_ = 3, size_t M_ = 3> requires (N_ > 0 && M_ > 0)
         struct Matrix {
             std::array<std::array<T, M_>, N_> data;
@@ -62,8 +63,23 @@ namespace MathBending {
                 }
             }
 
+            //Assignment
+            Matrix& operator = (Matrix) = default;
+            Matrix& operator = (const Matrix&) = default;
+            Matrix& operator = (Matrix&&) = default;
+
             //Arithmetic
             //Add
+            Matrix operator + () const {
+                Matrix copy;
+                for (size_t i = 0; i < N_; i++) {
+                    for (size_t j = 0; j < M_; j++) {
+                        copy[i][j] = +(*this)[i][j];
+                    }
+                }
+                return copy;
+            }
+
             Matrix operator + (const Matrix& other) const {
                 Matrix res;
                 for (size_t n = 0; n < N_; n++) {
@@ -74,7 +90,22 @@ namespace MathBending {
                 return res;
             }
 
+            Matrix& operator += (const Matrix& other) {
+                *this = *this + other;
+                return *this;
+            }
+
             //Sub
+            Matrix operator - () const {
+                Matrix copy;
+                for (size_t i = 0; i < N_; i++) {
+                    for (size_t j = 0; j < M_; j++) {
+                        copy[i][j] = -(*this)[i][j];
+                    }
+                }
+                return copy;
+            }
+
             Matrix operator - (const Matrix& other) const {
                 Matrix res;
                 for (size_t n = 0; n < N_; n++) {
@@ -83,6 +114,11 @@ namespace MathBending {
                     }
                 }
                 return res;
+            }
+
+            Matrix& operator -= (const Matrix& other) {
+                *this = *this - other;
+                return *this;
             }
 
             //Mul
@@ -109,6 +145,11 @@ namespace MathBending {
                     }
                 }
                 return res;
+            }
+
+            Matrix& operator * (const T& scalar) {
+                *this = *this * scalar;
+                return *this;
             }
 
             //Det

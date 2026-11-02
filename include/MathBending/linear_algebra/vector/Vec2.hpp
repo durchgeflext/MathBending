@@ -29,28 +29,49 @@ namespace MathBending {
                 y = values[1];
             }
 
-            //Assignment operator
-            Matrix& operator=(const Matrix& other) {
-                data[0] = other.data[0];
-                data[1] = other.data[1];
-                return *this;
-            }
+            //Assignment
+            Matrix& operator=(Matrix) = default;
+            Matrix& operator=(const Matrix&) = default;
+            Matrix& operator=(Matrix&&) = default;
 
 
             //Arithmetic
             //Add
+            Matrix operator + () {
+                return {+x, +y};
+            }
+
             Matrix operator + (const Matrix& other) const {
                 return {x + other.x, y + other.y};
             }
 
+            Matrix& operator += (const Matrix& other) {
+                *this = *this + other;
+                return *this;
+            }
+
             //Sub
+            Matrix operator - () const {
+                return {-x, -y};
+            }
+
             Matrix operator - (const Matrix& other) const {
                 return {x - other.x, y - other.y};
+            }
+
+            Matrix& operator -= (const Matrix& other) {
+                *this = *this - other;
+                return *this;
             }
 
             //scalarMul
             Matrix operator * (const T& scalar) const {
                 return {scalar * x, scalar * y};
+            }
+
+            Matrix& operator * (const T& scalar) {
+                *this = *this * scalar;
+                return *this;
             }
 
             //dot

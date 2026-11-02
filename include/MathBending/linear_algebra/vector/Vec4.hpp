@@ -36,29 +36,49 @@ namespace MathBending {
             explicit Matrix(const Vec2<T>& values) : x(values.x), y(values.y), z(0), w(0) {}
             explicit Matrix(const Vec3<T>& values) : x(values.x), y(values.y), z(values.z), w(0) {}
 
-            //Assignment operator
-            Matrix& operator=(const Matrix& other) {
-                data[0] = other.data[0];
-                data[1] = other.data[1];
-                data[2] = other.data[2];
-                data[3] = other.data[3];
-                return *this;
-            }
+
+            //Assignment
+            Matrix& operator=(Matrix) = default;
+            Matrix& operator=(const Matrix&) = default;
+            Matrix& operator=(Matrix&&) = default;
 
             //Arithmetic
             //Add
+            Matrix operator + () {
+                return {+x, +y, +z, +w};
+            }
+
             Matrix operator + (const Matrix& other) const {
                 return {x + other.x, y + other.y, z + other.z, w + other.w};
             }
 
+            Matrix& operator += (const Matrix& other) {
+                *this = *this + other;
+                return *this;
+            }
+
             //Sub
+            Matrix operator - () const {
+                return {-x, -y, -z, -w};
+            }
+
             Matrix operator - (const Matrix& other) const {
                 return {x - other.x, y - other.y, z - other.z, w - other.w};
+            }
+
+            Matrix& operator -= (const Matrix& other) {
+                *this = *this - other;
+                return *this;
             }
 
             //scalarMul
             Matrix operator * (const T& scalar) const {
                 return {scalar * x, scalar * y, scalar * z, scalar * w};
+            }
+
+            Matrix& operator * (const T& scalar) {
+                *this = *this * scalar;
+                return *this;
             }
 
             //dot
