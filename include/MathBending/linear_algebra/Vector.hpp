@@ -31,7 +31,6 @@ namespace MathBending {
             }
 
             //Assignment
-            Matrix& operator=(Matrix) = default;
             Matrix& operator=(const Matrix&) = default;
             Matrix& operator=(Matrix&&) = default;
 
