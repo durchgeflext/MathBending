@@ -4,8 +4,7 @@
 #include <cstring>
 #include <emmintrin.h>
 #include "MathBending/concepts/ScalarTypes.hpp"
-#include "MathBending/platform/sse2.hpp"
-#include "MathBending/util/Integer128.hpp"
+#include "MathBending/platform/platform.hpp"
 
 template<U_INT_TYPE word_t, U_INT_TYPE sgmnt_t>
 static constexpr word_t sgmnt_bit_shift_l_impl(const word_t word, const size_t shift, scalar_tag) {

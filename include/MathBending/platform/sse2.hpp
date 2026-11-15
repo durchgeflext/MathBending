@@ -1,27 +1,17 @@
 #pragma once
-#include "MathBending/concepts/ScalarTypes.hpp"
-#include "MathBending/platform/platform.hpp"
 
-struct scalar_tag {};
 
-struct sse2_epi8_tag {};
-struct sse2_epi16_tag {};
-struct sse2_epi32_tag {};
-struct sse2_epi64_tag {};
-struct sse2_epi128_tag {};
-
-template<U_INT_TYPE word_t, U_INT_TYPE shift_t>
-constexpr auto shift_tag() {
-#ifdef SSE2_SET
-    if constexpr (sizeof(word_t) < 16)  return scalar_tag{};
-    else {
-        if constexpr (sizeof(shift_t) == 1) return sse2_epi8_tag{};
-        if constexpr (sizeof(shift_t) == 2) return sse2_epi16_tag{};
-        if constexpr (sizeof(shift_t) == 4) return sse2_epi32_tag{};
-        if constexpr (sizeof(shift_t) == 8) return sse2_epi64_tag{};
-        if constexpr (sizeof(shift_t) == 16) return sse2_epi128_tag{};
-    }
-#else
-    return scalar_tag{};
+#ifndef SSE2_SET
+    #if defined(__SSE2__) || \
+        defined(_M_AMD64) || defined(_M_X64) || \
+        (defined(_M_IX86_FP) && _M_IX86_FP >= 2)
+        #define SSE2_SET
+        #define SSE_SET
+    #endif
 #endif
-}
+
+#ifndef SSE_SET
+    #if defined(__SSE__)
+        #define SSE_SET
+    #endif
+#endif
