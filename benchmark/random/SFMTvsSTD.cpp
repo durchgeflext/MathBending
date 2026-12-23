@@ -4,6 +4,7 @@
 #include <random>
 #include <thread>
 
+#include "BenchmarkMacros.hpp"
 #include "MathBending/random/MersenneTwister.hpp"
 
 int main(int argc, char** argv) {
@@ -11,74 +12,67 @@ int main(int argc, char** argv) {
     if (argc >= 2) {
         samples = std::stoi(argv[1]);
     }
-    std::mt19937 stdMT_32;
+    std::mt19937 stdMT_32; //NOLINT(cert-msc51-cpp)
     MathBending::SIMDFastMersenneTwister<uint32_t> sfmt_32;
 
-    std::cout << "Sleeping..." << std::endl;
-    std::this_thread::sleep_for(std::chrono::seconds(2));
+    SLEEP(2);
 
     //------------------32 bit std::mt19937----------------------
-    std::chrono::time_point<std::chrono::high_resolution_clock> start = std::chrono::high_resolution_clock::now();
-    uint32_t sum32 = 0;
+    TimePoint start = NOW;
     for (size_t i = 0; i < samples; i++) {
-        sum32 += stdMT_32();
+        uint32_t rand = stdMT_32();
+        DO_NOT_OPTIMIZE(rand);
     }
-    std::chrono::time_point<std::chrono::high_resolution_clock> end = std::chrono::high_resolution_clock::now();
+    TimePoint end = NOW;
+
     double elapsed =
         static_cast<double>(std::chrono::duration_cast<std::chrono::microseconds>(end - start).count()) / 1'000;
     std::cout << std::fixed << std::setprecision(3) << "Generating " << samples
               << " random 32 bit numbers using std::mt19937 took " << elapsed << " ms" << std::endl;
-    std::cout << "Hash: " << sum32 << std::endl;
 
-    std::cout << "Sleeping..." << std::endl;
-    std::this_thread::sleep_for(std::chrono::seconds(2));
+    SLEEP(2);
 
     //--------------------32 bit sfmt------------------------------
-    start = std::chrono::high_resolution_clock::now();
-    sum32 = 0;
+    start = NOW;
     for (size_t i = 0; i < samples; i++) {
-        sum32 += sfmt_32();
+        uint32_t rand = sfmt_32();
+        DO_NOT_OPTIMIZE(rand);
     }
-    end = std::chrono::high_resolution_clock::now();
-    elapsed =
-        static_cast<double>(std::chrono::duration_cast<std::chrono::microseconds>(end - start).count()) / 1'000;
+    end = NOW;
+
+    Nanoseconds time = nsCount(start, end);
     std::cout << std::fixed << std::setprecision(3) << "Generating " << samples
-              << " random 32 bit numbers using MathBending::SFMT took " << elapsed << " ms" << std::endl;
-    std::cout << "Hash: " << sum32 << std::endl;
+              << " random 32 bit numbers using MathBending::SFMT took " << toHumanReadable(time) << std::endl;
 
 
-    std::mt19937_64 stdMT_64;
+    std::mt19937_64 stdMT_64; //NOLINT(cert-msc51-cpp)
     MathBending::SIMDFastMersenneTwister<uint64_t> sfmt_64;
 
-    std::cout << "Sleeping..." << std::endl;
-    std::this_thread::sleep_for(std::chrono::seconds(2));
+    SLEEP(2);
 
     //------------------64 bit std::mt19937----------------------
-    start = std::chrono::high_resolution_clock::now();
-    uint64_t sum64 = 0;
+    start = NOW;
     for (size_t i = 0; i < samples; i++) {
-        sum64 += stdMT_64();
+        uint64_t rand = stdMT_64();
+        DO_NOT_OPTIMIZE(rand);
     }
-    end = std::chrono::high_resolution_clock::now();
-    elapsed =
-        static_cast<double>(std::chrono::duration_cast<std::chrono::microseconds>(end - start).count()) / 1'000;
-    std::cout << std::fixed << std::setprecision(3) << "Generating " << samples
-              << " random 64 bit numbers using std::mt19937 took " << elapsed << " ms" << std::endl;
-    std::cout << "Hash: " << sum64 << std::endl;
+    end = NOW;
 
-    std::cout << "Sleeping..." << std::endl;
-    std::this_thread::sleep_for(std::chrono::seconds(2));
+    time = nsCount(start, end);
+    std::cout << std::fixed << std::setprecision(3) << "Generating " << samples
+              << " random 64 bit numbers using std::mt19937 took " << toHumanReadable(time) << std::endl;
+
+    SLEEP(2);
 
     //--------------------64 bit sfmt------------------------------
-    start = std::chrono::high_resolution_clock::now();
-    sum64 = 0;
+    start = NOW;
     for (size_t i = 0; i < samples; i++) {
-        sum64 += sfmt_64();
+        uint64_t rand = sfmt_64();
+        DO_NOT_OPTIMIZE(rand);
     }
-    end = std::chrono::high_resolution_clock::now();
-    elapsed =
-        static_cast<double>(std::chrono::duration_cast<std::chrono::microseconds>(end - start).count()) / 1'000;
+    end = NOW;
+
+    time = nsCount(start, end);
     std::cout << std::fixed << std::setprecision(3) << "Generating " << samples
-              << " random 64 bit numbers using MathBending::SFMT took " << elapsed << " ms" << std::endl;
-    std::cout << "Hash: " << sum64 << std::endl;
+              << " random 64 bit numbers using MathBending::SFMT took " << toHumanReadable(time) << std::endl;
 }

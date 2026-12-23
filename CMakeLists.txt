@@ -86,11 +86,13 @@ install(
 option(BUILD_TESTS "Build unit tests" ON)
 option(BUILD_BENCHMARKS "Build benchmarks" OFF)
 
+option(ENABLE_PROFILING "Enables Profiling" OFF)
+
 if (BUILD_TESTS)
   # =======================
   # Code Coverage Support
   # =======================
-  option(ENABLE_COVERAGE "Enable code coverage" ON)
+  option(ENABLE_COVERAGE "Enable code coverage" OFF)
 
   if(ENABLE_COVERAGE)
     if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
@@ -115,5 +117,9 @@ endif()
 
 if (BUILD_BENCHMARKS)
   message(STATUS "Enabled benchmarking")
+  if (ENABLE_PROFILING)
+    message(STATUS "Enabled profiling")
+    add_definitions(-DPROFILE)
+  endif()
   add_subdirectory(benchmark)
 endif()
