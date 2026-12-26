@@ -7,17 +7,16 @@
 
 namespace MathBending {
     namespace detail {
-        //TODO: Make everything constexpr
         template<typename T, size_t N_ = 3, size_t M_ = 3> requires (N_ > 0 && M_ > 0)
         struct Matrix {
             std::array<std::array<T, M_>, N_> data;
 
-            explicit Matrix() = default;
-            explicit Matrix(Matrix& mat) = default;
-            explicit Matrix(Matrix&& mat) = default;
-            ~Matrix() = default;
+            constexpr Matrix() = default;
+            constexpr Matrix(Matrix& mat) = default;
+            constexpr Matrix(Matrix&& mat) = default;
+            constexpr ~Matrix() = default;
 
-            explicit Matrix(T value) {
+            explicit constexpr Matrix(T value) {
                 for (size_t n = 0; n < N_; n++) {
                     for (size_t m = 0; m < M_; m++) {
                         data[n][m] = value;
@@ -25,7 +24,7 @@ namespace MathBending {
                 }
             }
 
-            explicit Matrix(const std::initializer_list<T>& values) {
+            constexpr Matrix(const std::initializer_list<T>& values) {
                 //TODO: use contract_assert in c++26
                 assert(values.size() <= N_ * M_);
                 for (size_t v = 0; v < values.size(); v++) {
@@ -33,7 +32,7 @@ namespace MathBending {
                 }
             }
 
-            explicit Matrix(const std::initializer_list<std::initializer_list<T>>& values) {
+            constexpr Matrix(const std::initializer_list<std::initializer_list<T>>& values) {
                 //TODO: use contract_assert in c++26
                 assert(values.size() <= N_);
                 for (size_t n = 0; n < values.size(); n++) {
@@ -44,7 +43,7 @@ namespace MathBending {
                 }
             }
 
-            explicit Matrix(const std::vector<T>& values) {
+            explicit constexpr Matrix(const std::vector<T>& values) {
                 //TODO: Use contract_assert in c++26
                 assert(values.size() <= N_ + M_);
                 for (size_t v = 0; v < values.size(); v++) {
@@ -52,7 +51,7 @@ namespace MathBending {
                 }
             }
 
-            explicit Matrix(const std::vector<std::vector<T>>& values) {
+            explicit constexpr Matrix(const std::vector<std::vector<T>>& values) {
                 //TODO: use contract_assert in c++26
                 assert(values.size() <= N_);
                 for (size_t n = 0; n < values.size(); n++) {
@@ -64,12 +63,12 @@ namespace MathBending {
             }
 
             //Assignment
-            Matrix& operator = (const Matrix&) = default;
-            Matrix& operator = (Matrix&&) = default;
+            constexpr Matrix& operator = (const Matrix&) = default;
+            constexpr Matrix& operator = (Matrix&&) = default;
 
             //Arithmetic
             //Add
-            Matrix operator + () const {
+            constexpr Matrix operator + () const {
                 Matrix copy;
                 for (size_t i = 0; i < N_; i++) {
                     for (size_t j = 0; j < M_; j++) {
@@ -79,7 +78,7 @@ namespace MathBending {
                 return copy;
             }
 
-            Matrix operator + (const Matrix& other) const {
+            constexpr Matrix operator + (const Matrix& other) const {
                 Matrix res;
                 for (size_t n = 0; n < N_; n++) {
                     for (size_t m = 0; m < M_; m++) {
@@ -89,13 +88,13 @@ namespace MathBending {
                 return res;
             }
 
-            Matrix& operator += (const Matrix& other) {
+            constexpr Matrix& operator += (const Matrix& other) {
                 *this = *this + other;
                 return *this;
             }
 
             //Sub
-            Matrix operator - () const {
+            constexpr Matrix operator - () const {
                 Matrix copy;
                 for (size_t i = 0; i < N_; i++) {
                     for (size_t j = 0; j < M_; j++) {
@@ -105,7 +104,7 @@ namespace MathBending {
                 return copy;
             }
 
-            Matrix operator - (const Matrix& other) const {
+            constexpr Matrix operator - (const Matrix& other) const {
                 Matrix res;
                 for (size_t n = 0; n < N_; n++) {
                     for (size_t m = 0; m < M_; m++) {
@@ -115,14 +114,14 @@ namespace MathBending {
                 return res;
             }
 
-            Matrix& operator -= (const Matrix& other) {
+            constexpr Matrix& operator -= (const Matrix& other) {
                 *this = *this - other;
                 return *this;
             }
 
             //Mul
             template<size_t K_>
-            Matrix<T, N_, K_> operator * (const Matrix<T, M_, K_>& other) const {
+            constexpr Matrix<T, N_, K_> operator * (const Matrix<T, M_, K_>& other) const {
                 //TODO: SIMD
                 Matrix res;
                 for (size_t n = 0; n < N_; n++) {
@@ -136,7 +135,7 @@ namespace MathBending {
             }
 
             //ScalarMul
-            Matrix operator * (const T& scalar) const {
+            constexpr Matrix operator * (const T& scalar) const {
                 Matrix res;
                 for (size_t n = 0; n < N_; n++) {
                     for (size_t m = 0; m < M_; m++) {
@@ -146,13 +145,13 @@ namespace MathBending {
                 return res;
             }
 
-            Matrix& operator * (const T& scalar) {
+            constexpr Matrix& operator * (const T& scalar) {
                 *this = *this * scalar;
                 return *this;
             }
 
             //Det
-            T determinant(size_t rowHint, size_t colHint = M_) const {
+            constexpr T determinant(size_t rowHint, size_t colHint = M_) const {
                 if constexpr (N_ != M_) return T{0};
                 if constexpr (N_ == 2) {
                     return data[0][0] * data[1][1] - data[0][1] * data[1][0];
@@ -186,7 +185,7 @@ namespace MathBending {
                 return T{0};
             }
 
-            T determinant() const {
+            constexpr T determinant() const {
                 if constexpr (N_ != M_) return 0;
                 if constexpr (N_ == 2) {
                     return data[0][0] * data[1][1] - data[0][1] * data[1][0];
@@ -202,25 +201,25 @@ namespace MathBending {
             }
 
             //Access
-            T operator[](const size_t i, const size_t j) const {
+            constexpr T operator[](const size_t i, const size_t j) const {
                 return data[i][j];
             }
 
-            T& operator[](const size_t i, const size_t j) {
+            constexpr T& operator[](const size_t i, const size_t j) {
                 return data[i][j];
             }
 
-            const std::array<T, M_>& operator[](const size_t i) const {
+            constexpr const std::array<T, M_>& operator[](const size_t i) const {
                 return data[i];
             }
 
-            std::array<T, M_>& operator[](const size_t j) {
+            constexpr std::array<T, M_>& operator[](const size_t j) {
                 return data[j];
             }
 
 
             // Removes row i and col j from the matrix
-            Matrix<T, N_ - 1, M_ - 1> subMatrix(size_t i, size_t j) const {
+            constexpr Matrix<T, N_ - 1, M_ - 1> subMatrix(size_t i, size_t j) const {
                 std::vector<std::vector<T>> mat = data;
                 mat.erase(i);
                 for (size_t col = 0; col < mat.size(); col++) {
