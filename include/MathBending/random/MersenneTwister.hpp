@@ -23,7 +23,6 @@ namespace MathBending {
         static constexpr size_t DATA_IN_WORD = sizeof(uint128_t) / sizeof(uint);
         static constexpr size_t STATE_SIZE = DATA_IN_WORD * N;
 
-        //TODO: Check Endianess for consistency
         static constexpr uint128_t linA(const uint128_t word) {
             return (word << 8) ^ word;
         }
